@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layar Lebar: Dashboard Film 1980–2016</title>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Layar Lebar</h1>
+  <p>Dashboard film dunia 1980–2016 dari data TMDB. Pilih genre, semua angka ikut berubah.</p>
+  <nav id="chips" aria-label="Filter genre"></nav>
+</header>
+<main>
+  <dl class="tickets">
+    <div><dt>Jumlah film</dt><dd id="count">-</dd></div>
+    <div><dt>Rating rata-rata</dt><dd id="rating">-</dd></div>
+    <div><dt>Total pendapatan (USD)</dt><dd id="revenue">-</dd></div>
+  </dl>
+  <section class="wide">
+    <div class="head"><h2>Perbandingan antar genre</h2>
+      <select id="metric" aria-label="Ukuran pembanding">
+        <option value="rating">Rating rata-rata</option>
+        <option value="revenue">Pendapatan rata-rata (juta USD)</option>
+        <option value="budget">Budget rata-rata (juta USD)</option>
+      </select></div>
+    <p>Klik batang untuk memfilter genre.</p>
+    <div class="box"><canvas id="bar" role="img" aria-label="Bar chart perbandingan genre"></canvas></div>
+  </section>
+  <section class="wide"><h2>Tren jumlah film per tahun</h2><div class="box"><canvas id="line" role="img" aria-label="Line chart jumlah film per tahun"></canvas></div></section>
+  <section><h2>Komposisi kualitas rating</h2><div class="box"><canvas id="pie" role="img" aria-label="Pie chart kelompok rating"></canvas></div></section>
+  <section><h2>5 film terlaris</h2><ol id="top"></ol></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

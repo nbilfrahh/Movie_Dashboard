@@ -1,0 +1,296 @@
+
+:root {
+  --velvet: #583B46;
+  --gold: #C5A47E;
+  --ink: #E8DCCB;
+  --paper: #29252A;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 Figtree, system-ui, sans-serif;
+}
+
+header {
+  text-align: center;
+  color: var(--ink);
+  padding: 48px 16px 88px;
+  background:
+    linear-gradient(rgba(25, 19, 24, 0.72), rgba(25, 19, 24, 0.78)),
+    url("background.jpg") center / cover no-repeat;
+  border-bottom: 3px solid var(--gold);
+}
+
+h1 {
+  font: 700 clamp(2.6rem, 10vw, 5.5rem)/1.1 "Cinzel Decorative", serif;
+  color: #E8DCCB;
+  text-shadow: 0 3px 18px #00000080;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+button {
+  font: 600 0.9rem Figtree, sans-serif;
+  padding: 8px 17px;
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  background: #382D35;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+button:hover {
+  background: var(--velvet);
+}
+
+button[aria-pressed="true"] {
+  background: var(--gold);
+  color: #29252A;
+  border-color: var(--gold);
+}
+
+:focus-visible {
+  outline: 3px solid #D6B78F;
+  outline-offset: 3px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.tickets,
+.wide {
+  grid-column: 1 / -1;
+}
+
+
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: -52px;
+}
+
+.tickets div {
+  position: relative;
+  text-align: center;
+  padding: 24px 16px;
+  background: linear-gradient(145deg, #41343D, #30272E);
+  border: 1px solid #705965;
+  border-radius: 16px;
+  color: #E8DCCB;
+  box-shadow: 0 8px 20px #00000030;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tickets div:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+dt {
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #C5AFA0;
+  margin-bottom: 8px;
+}
+
+dd {
+  font-weight: 800;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: var(--gold);
+  line-height: 1.2;
+}
+
+
+section {
+  background: #382D35;
+  border: 1px solid #55434C;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 5px 18px #00000020;
+}
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #E8DCCB;
+  margin-bottom: 8px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+select {
+  font: inherit;
+  padding: 7px 12px;
+  border-radius: 8px;
+  max-width: 100%;
+  background: #29252A;
+  color: #E8DCCB;
+  border: 1px solid #705965;
+}
+
+.box {
+  position: relative;
+  height: 320px;
+}
+
+ol {
+  padding-left: 1.4rem;
+  color: #E8DCCB;
+}
+
+li {
+  padding: 10px 0;
+  border-bottom: 1px dashed #705965;
+}
+
+li small {
+  display: block;
+  color: #C5AFA0;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #BDAEAA;
+  padding: 28px 16px;
+  margin-top: 20px;
+  border-top: 1px solid #493A43;
+}
+
+
+@media (max-width: 720px) {
+  header {
+    padding: 35px 14px 65px;
+    background-position: center;
+  }
+
+  h1 {
+    font-size: clamp(2.3rem, 12vw, 3.5rem);
+  }
+
+  header p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    padding: 0 8px;
+  }
+
+  nav {
+    gap: 8px;
+    padding: 0 5px;
+  }
+
+  button {
+    font-size: 0.78rem;
+    padding: 7px 12px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+    gap: 14px;
+  }
+
+  .tickets,
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .tickets {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: -35px;
+  }
+
+  .tickets div {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  dt {
+    font-size: 0.75rem;
+  }
+
+  dd {
+    font-size: 1.8rem;
+  }
+
+  section {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  h2 {
+    font-size: 1.05rem;
+  }
+
+  .head {
+    align-items: center;
+  }
+
+  select {
+    font-size: 0.85rem;
+  }
+
+  .box {
+    height: 270px;
+  }
+
+  ol {
+    padding-left: 1.2rem;
+  }
+
+  li {
+    font-size: 0.9rem;
+  }
+
+  footer {
+    padding: 22px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  button {
+    font-size: 0.72rem;
+    padding: 6px 10px;
+  }
+
+  .box {
+    height: 240px;
+  }
+
+  .tickets div {
+    padding: 14px 10px;
+  }
+}
